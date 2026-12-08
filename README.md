@@ -17,7 +17,14 @@ A Sanity Studio field for shoppable images, annotated diagrams and store maps: a
 npm install sanity-plugin-hotspot-picker
 ```
 
-**Requirements:** Sanity Studio 6. `@sanity/ui` (v4) and `@sanity/icons` (v5) are peer dependencies, and `sanity` already installs them, so there's nothing else to add.
+**Requirements:** Sanity Studio 7 (`sanity` ^7), React 19.3.1 or later and Node.js 22.21 or later. `@sanity/ui` (v4) and `@sanity/icons` (v5) are peer dependencies, and `sanity` already installs them, so there's nothing else to add.
+
+| Plugin version | Sanity Studio |
+| -------------- | ------------- |
+| 0.2.x          | v7            |
+| 0.1.x          | v6            |
+
+On Studio v6, install the 0.1 line: `npm install sanity-plugin-hotspot-picker@^0.1`.
 
 ```ts
 // sanity.config.ts

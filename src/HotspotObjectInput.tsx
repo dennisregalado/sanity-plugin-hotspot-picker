@@ -11,8 +11,10 @@ import {
   type ObjectSchemaType,
   PatchEvent,
   type RenderInputCallback,
-  useFormCallbacks,
 } from 'sanity'
+// Private Studio API (not semver-protected): object inputs get no public way to open a nested
+// path (array inputs have `onItemOpen`). Re-check on every Studio upgrade.
+import {useFormCallbacks} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {HotspotFrame} from './HotspotFrame'
 import {useInvalidKeys} from './HotspotPickerInput'
