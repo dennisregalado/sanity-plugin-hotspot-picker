@@ -1,17 +1,19 @@
 import {Box, Button} from '@sanity/ui'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
 import {
+  DefaultPreview,
   isReferenceSchemaType,
   type ObjectSchemaType,
   type Path,
   type ReferenceSchemaType,
   type RenderPreviewCallback,
-  SanityDefaultPreview,
   type SchemaType,
-  SearchResultItemPreview,
   useClient,
   usePerspective,
 } from 'sanity'
+// Private Studio API (not semver-protected): there is no public reference preview that shows the
+// document's draft/published status. Re-check on every Studio upgrade.
+import {SearchResultItemPreview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {usePaneRouter} from 'sanity/structure'
 
 import type {HotspotItem} from './types'
@@ -123,7 +125,7 @@ export function SpotPreview(props: SpotPreviewProps): ReactNode {
       </ReferenceChildLink>
     )
   } else if (documentId) {
-    preview = <SanityDefaultPreview isPlaceholder layout="compact" />
+    preview = <DefaultPreview isPlaceholder />
   } else {
     preview = renderPreview({value, schemaType, layout: 'compact'})
   }
