@@ -11,17 +11,8 @@ export default defineConfig({
     },
   },
 
-  // `@sanity/ui` and `@sanity/icons` are peers on purpose: the plugin imports their v4/v5 subpaths
-  // (`@sanity/ui/tooltip`, `@sanity/icons/Add`, ...) and must use the Studio's own copy, which
-  // `sanity` ^7 installs. pkg-utils errors on UI/icons peers by default.
-  strictOptions: {
-    noSanityUiPeerDependency: 'off',
-    noSanityIconsPeerDependency: 'off',
-  },
-
   // Remove this block to enable strict export validation
-  extract: {
-    checkTypes: false,
+  tsdoc: {
     rules: {
       'ae-incompatible-release-tags': 'off',
       'ae-internal-missing-underscore': 'off',

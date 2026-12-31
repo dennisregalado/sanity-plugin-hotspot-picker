@@ -23,7 +23,7 @@
   "type": "module",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
+      "source": "./src/index.ts",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
@@ -46,11 +46,13 @@
   },
   "dependencies": {
     "@sanity/asset-utils": "^2.3.0",
-    "@sanity/image-url": "^2.1.1"
+    "@sanity/icons": "^5",
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/ui": "^4"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^10.7.2",
-    "@sanity/plugin-kit": "^6.0.0",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@types/react": "^19.2.17",
     "@typescript-eslint/eslint-plugin": "^8.62.0",
     "@typescript-eslint/parser": "^8.62.0",
@@ -69,19 +71,23 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@sanity/icons": "^5",
-    "@sanity/ui": "^4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "sanity": "^7.0.0"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.28.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=22.21"
+    "node": ">=22.12"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "tsconfig": false,
-      "nodeEngine": false
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
     }
   }
 }
